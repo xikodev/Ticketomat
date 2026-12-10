@@ -1,15 +1,15 @@
 services:
-  backend:
-    build:
-      context: ./backend
-    ports:
-      - "3000:3000"
-    environment:
-      PORT: "3000"
-  frontend:
-    build:
-      context: ./frontend
-    ports:
-      - "5173:5173"
-    volumes:
-      - ./frontend/src:/app/src
+    backend:
+        build:
+            context: ./backend
+        ports:
+            - "3000:3000"
+        environment:
+            PORT: "3000"
+    frontend:
+        build:
+            context: ./frontend
+        ports:
+            - "5173:5173"
+        volumes:
+            - ./frontend/src:/app/src

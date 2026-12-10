@@ -1,11 +1,11 @@
-import { createServer } from 'node:http';
-import { app } from './app.js';
-import { config } from './config.js';
+import { createServer } from "node:http";
+import { app } from "./app.js";
+import { config } from "./config.js";
 
 const server = createServer(app);
 
-server.on('error', (error) => {
-    console.error('Server failed:', error);
+server.on("error", (error) => {
+    console.error("Server failed:", error);
     process.exitCode = 1;
 });
 

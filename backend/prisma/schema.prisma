@@ -19,5 +19,42 @@ model User {
 }
 
 model Ticket {
-  id String @id @default(uuid())
+  id            String   @id @default(uuid())
+  lotNumber     String
+  artist        String
+  eventTitle    String
+  category      String
+  auctionEndsAt DateTime
+  bidCount      Int      @default(0)
+  venue         Venue    @relation(fields: [venueId], references: [id])
+  pricing       Pricing  @relation(fields: [pricingId], references: [id])
+  seats         Seats    @relation(fields: [seatsId], references: [id])
+  venueId       String
+  pricingId     String
+  seatsId       String
+}
+
+model Venue {
+  id      String   @id @default(uuid())
+  name    String   @unique
+  city    String
+  country String
+  tickets Ticket[]
+}
+
+model Pricing {
+  id              String   @id @default(uuid())
+  currency        String
+  faceValue       Decimal
+  buyNowPrice     Decimal?
+  currentBid      Decimal
+  minBidIncrement Decimal
+  tickets         Ticket[]
+}
+
+model Seats {
+  id      String   @id @default(uuid())
+  section String
+  quanity Int
+  tickets Ticket[]
 }

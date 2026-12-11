@@ -19,8 +19,16 @@ import { prisma } from "./lib/prisma";
 
 const app: Express = express();
 
-app.get("/api/v1/tickets", async (req: Request, res: Response) => {
-    res.json(await prisma.ticket.findMany());
+app.get("/api/v1/ticket", async (req: Request, res: Response) => {
+    res.json(
+        await prisma.ticket.findMany({
+            include: {
+                venue: true,
+                pricing: true,
+                seats: true,
+            },
+        }),
+    );
 });
 
 app.listen(3000, () => {

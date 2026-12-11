@@ -1,2 +1,5 @@
+# Ignore artifacts:
+build
+coverage
 backend/src/prisma/contract.d.ts
 backend/src/prisma/contract.json

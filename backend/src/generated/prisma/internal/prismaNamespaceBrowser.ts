@@ -92,8 +92,8 @@ export const TicketScalarFieldEnum = {
   auctionEndsAt: 'auctionEndsAt',
   bidCount: 'bidCount',
   venueId: 'venueId',
-  pricingId: 'pricingId',
-  seatsId: 'seatsId'
+  seatsId: 'seatsId',
+  pricingId: 'pricingId'
 } as const
 
 export type TicketScalarFieldEnum = (typeof TicketScalarFieldEnum)[keyof typeof TicketScalarFieldEnum]
@@ -124,7 +124,7 @@ export type PricingScalarFieldEnum = (typeof PricingScalarFieldEnum)[keyof typeo
 export const SeatsScalarFieldEnum = {
   id: 'id',
   section: 'section',
-  quanity: 'quanity'
+  quantity: 'quantity'
 } as const
 
 export type SeatsScalarFieldEnum = (typeof SeatsScalarFieldEnum)[keyof typeof SeatsScalarFieldEnum]

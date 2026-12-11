@@ -27,57 +27,57 @@ export type AggregateSeats = {
 }
 
 export type SeatsAvgAggregateOutputType = {
-  quanity: number | null
+  quantity: number | null
 }
 
 export type SeatsSumAggregateOutputType = {
-  quanity: number | null
+  quantity: number | null
 }
 
 export type SeatsMinAggregateOutputType = {
   id: string | null
   section: string | null
-  quanity: number | null
+  quantity: number | null
 }
 
 export type SeatsMaxAggregateOutputType = {
   id: string | null
   section: string | null
-  quanity: number | null
+  quantity: number | null
 }
 
 export type SeatsCountAggregateOutputType = {
   id: number
   section: number
-  quanity: number
+  quantity: number
   _all: number
 }
 
 
 export type SeatsAvgAggregateInputType = {
-  quanity?: true
+  quantity?: true
 }
 
 export type SeatsSumAggregateInputType = {
-  quanity?: true
+  quantity?: true
 }
 
 export type SeatsMinAggregateInputType = {
   id?: true
   section?: true
-  quanity?: true
+  quantity?: true
 }
 
 export type SeatsMaxAggregateInputType = {
   id?: true
   section?: true
-  quanity?: true
+  quantity?: true
 }
 
 export type SeatsCountAggregateInputType = {
   id?: true
   section?: true
-  quanity?: true
+  quantity?: true
   _all?: true
 }
 
@@ -170,7 +170,7 @@ export type SeatsGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type SeatsGroupByOutputType = {
   id: string
   section: string
-  quanity: number
+  quantity: number
   _count: SeatsCountAggregateOutputType | null
   _avg: SeatsAvgAggregateOutputType | null
   _sum: SeatsSumAggregateOutputType | null
@@ -199,15 +199,15 @@ export type SeatsWhereInput = {
   NOT?: Prisma.SeatsWhereInput | Prisma.SeatsWhereInput[]
   id?: Prisma.StringFilter<"Seats"> | string
   section?: Prisma.StringFilter<"Seats"> | string
-  quanity?: Prisma.IntFilter<"Seats"> | number
-  tickets?: Prisma.TicketListRelationFilter
+  quantity?: Prisma.IntFilter<"Seats"> | number
+  ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
 }
 
 export type SeatsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   section?: Prisma.SortOrder
-  quanity?: Prisma.SortOrder
-  tickets?: Prisma.TicketOrderByRelationAggregateInput
+  quantity?: Prisma.SortOrder
+  ticket?: Prisma.TicketOrderByWithRelationInput
 }
 
 export type SeatsWhereUniqueInput = Prisma.AtLeast<{
@@ -216,14 +216,14 @@ export type SeatsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SeatsWhereInput[]
   NOT?: Prisma.SeatsWhereInput | Prisma.SeatsWhereInput[]
   section?: Prisma.StringFilter<"Seats"> | string
-  quanity?: Prisma.IntFilter<"Seats"> | number
-  tickets?: Prisma.TicketListRelationFilter
+  quantity?: Prisma.IntFilter<"Seats"> | number
+  ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
 }, "id">
 
 export type SeatsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   section?: Prisma.SortOrder
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
   _count?: Prisma.SeatsCountOrderByAggregateInput
   _avg?: Prisma.SeatsAvgOrderByAggregateInput
   _max?: Prisma.SeatsMaxOrderByAggregateInput
@@ -237,53 +237,53 @@ export type SeatsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SeatsScalarWhereWithAggregatesInput | Prisma.SeatsScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Seats"> | string
   section?: Prisma.StringWithAggregatesFilter<"Seats"> | string
-  quanity?: Prisma.IntWithAggregatesFilter<"Seats"> | number
+  quantity?: Prisma.IntWithAggregatesFilter<"Seats"> | number
 }
 
 export type SeatsCreateInput = {
   id?: string
   section: string
-  quanity: number
-  tickets?: Prisma.TicketCreateNestedManyWithoutSeatsInput
+  quantity: number
+  ticket?: Prisma.TicketCreateNestedOneWithoutSeatsInput
 }
 
 export type SeatsUncheckedCreateInput = {
   id?: string
   section: string
-  quanity: number
-  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutSeatsInput
+  quantity: number
+  ticket?: Prisma.TicketUncheckedCreateNestedOneWithoutSeatsInput
 }
 
 export type SeatsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
-  tickets?: Prisma.TicketUpdateManyWithoutSeatsNestedInput
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  ticket?: Prisma.TicketUpdateOneWithoutSeatsNestedInput
 }
 
 export type SeatsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
-  tickets?: Prisma.TicketUncheckedUpdateManyWithoutSeatsNestedInput
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  ticket?: Prisma.TicketUncheckedUpdateOneWithoutSeatsNestedInput
 }
 
 export type SeatsCreateManyInput = {
   id?: string
   section: string
-  quanity: number
+  quantity: number
 }
 
 export type SeatsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SeatsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SeatsScalarRelationFilter = {
@@ -294,144 +294,113 @@ export type SeatsScalarRelationFilter = {
 export type SeatsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   section?: Prisma.SortOrder
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type SeatsAvgOrderByAggregateInput = {
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type SeatsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   section?: Prisma.SortOrder
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type SeatsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   section?: Prisma.SortOrder
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
 export type SeatsSumOrderByAggregateInput = {
-  quanity?: Prisma.SortOrder
+  quantity?: Prisma.SortOrder
 }
 
-export type SeatsCreateNestedOneWithoutTicketsInput = {
-  create?: Prisma.XOR<Prisma.SeatsCreateWithoutTicketsInput, Prisma.SeatsUncheckedCreateWithoutTicketsInput>
-  connectOrCreate?: Prisma.SeatsCreateOrConnectWithoutTicketsInput
+export type SeatsCreateNestedOneWithoutTicketInput = {
+  create?: Prisma.XOR<Prisma.SeatsCreateWithoutTicketInput, Prisma.SeatsUncheckedCreateWithoutTicketInput>
+  connectOrCreate?: Prisma.SeatsCreateOrConnectWithoutTicketInput
   connect?: Prisma.SeatsWhereUniqueInput
 }
 
-export type SeatsUpdateOneRequiredWithoutTicketsNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatsCreateWithoutTicketsInput, Prisma.SeatsUncheckedCreateWithoutTicketsInput>
-  connectOrCreate?: Prisma.SeatsCreateOrConnectWithoutTicketsInput
-  upsert?: Prisma.SeatsUpsertWithoutTicketsInput
+export type SeatsUpdateOneRequiredWithoutTicketNestedInput = {
+  create?: Prisma.XOR<Prisma.SeatsCreateWithoutTicketInput, Prisma.SeatsUncheckedCreateWithoutTicketInput>
+  connectOrCreate?: Prisma.SeatsCreateOrConnectWithoutTicketInput
+  upsert?: Prisma.SeatsUpsertWithoutTicketInput
   connect?: Prisma.SeatsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SeatsUpdateToOneWithWhereWithoutTicketsInput, Prisma.SeatsUpdateWithoutTicketsInput>, Prisma.SeatsUncheckedUpdateWithoutTicketsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SeatsUpdateToOneWithWhereWithoutTicketInput, Prisma.SeatsUpdateWithoutTicketInput>, Prisma.SeatsUncheckedUpdateWithoutTicketInput>
 }
 
-export type SeatsCreateWithoutTicketsInput = {
+export type SeatsCreateWithoutTicketInput = {
   id?: string
   section: string
-  quanity: number
+  quantity: number
 }
 
-export type SeatsUncheckedCreateWithoutTicketsInput = {
+export type SeatsUncheckedCreateWithoutTicketInput = {
   id?: string
   section: string
-  quanity: number
+  quantity: number
 }
 
-export type SeatsCreateOrConnectWithoutTicketsInput = {
+export type SeatsCreateOrConnectWithoutTicketInput = {
   where: Prisma.SeatsWhereUniqueInput
-  create: Prisma.XOR<Prisma.SeatsCreateWithoutTicketsInput, Prisma.SeatsUncheckedCreateWithoutTicketsInput>
+  create: Prisma.XOR<Prisma.SeatsCreateWithoutTicketInput, Prisma.SeatsUncheckedCreateWithoutTicketInput>
 }
 
-export type SeatsUpsertWithoutTicketsInput = {
-  update: Prisma.XOR<Prisma.SeatsUpdateWithoutTicketsInput, Prisma.SeatsUncheckedUpdateWithoutTicketsInput>
-  create: Prisma.XOR<Prisma.SeatsCreateWithoutTicketsInput, Prisma.SeatsUncheckedCreateWithoutTicketsInput>
+export type SeatsUpsertWithoutTicketInput = {
+  update: Prisma.XOR<Prisma.SeatsUpdateWithoutTicketInput, Prisma.SeatsUncheckedUpdateWithoutTicketInput>
+  create: Prisma.XOR<Prisma.SeatsCreateWithoutTicketInput, Prisma.SeatsUncheckedCreateWithoutTicketInput>
   where?: Prisma.SeatsWhereInput
 }
 
-export type SeatsUpdateToOneWithWhereWithoutTicketsInput = {
+export type SeatsUpdateToOneWithWhereWithoutTicketInput = {
   where?: Prisma.SeatsWhereInput
-  data: Prisma.XOR<Prisma.SeatsUpdateWithoutTicketsInput, Prisma.SeatsUncheckedUpdateWithoutTicketsInput>
+  data: Prisma.XOR<Prisma.SeatsUpdateWithoutTicketInput, Prisma.SeatsUncheckedUpdateWithoutTicketInput>
 }
 
-export type SeatsUpdateWithoutTicketsInput = {
+export type SeatsUpdateWithoutTicketInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type SeatsUncheckedUpdateWithoutTicketsInput = {
+export type SeatsUncheckedUpdateWithoutTicketInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   section?: Prisma.StringFieldUpdateOperationsInput | string
-  quanity?: Prisma.IntFieldUpdateOperationsInput | number
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-
-/**
- * Count Type SeatsCountOutputType
- */
-
-export type SeatsCountOutputType = {
-  tickets: number
-}
-
-export type SeatsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tickets?: boolean | SeatsCountOutputTypeCountTicketsArgs
-}
-
-/**
- * SeatsCountOutputType without action
- */
-export type SeatsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SeatsCountOutputType
-   */
-  select?: Prisma.SeatsCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * SeatsCountOutputType without action
- */
-export type SeatsCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TicketWhereInput
-}
 
 
 export type SeatsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   section?: boolean
-  quanity?: boolean
-  tickets?: boolean | Prisma.Seats$ticketsArgs<ExtArgs>
-  _count?: boolean | Prisma.SeatsCountOutputTypeDefaultArgs<ExtArgs>
+  quantity?: boolean
+  ticket?: boolean | Prisma.Seats$ticketArgs<ExtArgs>
 }, ExtArgs["result"]["seats"]>
 
 export type SeatsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   section?: boolean
-  quanity?: boolean
+  quantity?: boolean
 }, ExtArgs["result"]["seats"]>
 
 export type SeatsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   section?: boolean
-  quanity?: boolean
+  quantity?: boolean
 }, ExtArgs["result"]["seats"]>
 
 export type SeatsSelectScalar = {
   id?: boolean
   section?: boolean
-  quanity?: boolean
+  quantity?: boolean
 }
 
-export type SeatsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "section" | "quanity", ExtArgs["result"]["seats"]>
+export type SeatsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "section" | "quantity", ExtArgs["result"]["seats"]>
 export type SeatsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tickets?: boolean | Prisma.Seats$ticketsArgs<ExtArgs>
-  _count?: boolean | Prisma.SeatsCountOutputTypeDefaultArgs<ExtArgs>
+  ticket?: boolean | Prisma.Seats$ticketArgs<ExtArgs>
 }
 export type SeatsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 export type SeatsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -439,12 +408,12 @@ export type SeatsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $SeatsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Seats"
   objects: {
-    tickets: Prisma.$TicketPayload<ExtArgs>[]
+    ticket: Prisma.$TicketPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     section: string
-    quanity: number
+    quantity: number
   }, ExtArgs["result"]["seats"]>
   composites: {}
 }
@@ -839,7 +808,7 @@ readonly fields: SeatsFieldRefs;
  */
 export interface Prisma__SeatsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  tickets<T extends Prisma.Seats$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seats$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticket<T extends Prisma.Seats$ticketArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seats$ticketArgs<ExtArgs>>): Prisma.Prisma__TicketClient<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -871,7 +840,7 @@ export interface Prisma__SeatsClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface SeatsFieldRefs {
   readonly id: Prisma.FieldRef<"Seats", 'String'>
   readonly section: Prisma.FieldRef<"Seats", 'String'>
-  readonly quanity: Prisma.FieldRef<"Seats", 'Int'>
+  readonly quantity: Prisma.FieldRef<"Seats", 'Int'>
 }
     
 
@@ -1265,9 +1234,9 @@ export type SeatsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Seats.tickets
+ * Seats.ticket
  */
-export type Seats$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Seats$ticketArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Ticket
    */
@@ -1281,11 +1250,6 @@ export type Seats$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.TicketInclude<ExtArgs> | null
   where?: Prisma.TicketWhereInput
-  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
-  cursor?: Prisma.TicketWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
 }
 
 /**

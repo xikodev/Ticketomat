@@ -236,7 +236,7 @@ export type PricingWhereInput = {
   buyNowPrice?: Prisma.DecimalNullableFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid?: Prisma.DecimalFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement?: Prisma.DecimalFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketListRelationFilter
+  ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
 }
 
 export type PricingOrderByWithRelationInput = {
@@ -246,7 +246,7 @@ export type PricingOrderByWithRelationInput = {
   buyNowPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   currentBid?: Prisma.SortOrder
   minBidIncrement?: Prisma.SortOrder
-  tickets?: Prisma.TicketOrderByRelationAggregateInput
+  ticket?: Prisma.TicketOrderByWithRelationInput
 }
 
 export type PricingWhereUniqueInput = Prisma.AtLeast<{
@@ -259,7 +259,7 @@ export type PricingWhereUniqueInput = Prisma.AtLeast<{
   buyNowPrice?: Prisma.DecimalNullableFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid?: Prisma.DecimalFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement?: Prisma.DecimalFilter<"Pricing"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketListRelationFilter
+  ticket?: Prisma.XOR<Prisma.TicketNullableScalarRelationFilter, Prisma.TicketWhereInput> | null
 }, "id">
 
 export type PricingOrderByWithAggregationInput = {
@@ -295,7 +295,7 @@ export type PricingCreateInput = {
   buyNowPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid: runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketCreateNestedManyWithoutPricingInput
+  ticket?: Prisma.TicketCreateNestedOneWithoutPricingInput
 }
 
 export type PricingUncheckedCreateInput = {
@@ -305,7 +305,7 @@ export type PricingUncheckedCreateInput = {
   buyNowPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid: runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutPricingInput
+  ticket?: Prisma.TicketUncheckedCreateNestedOneWithoutPricingInput
 }
 
 export type PricingUpdateInput = {
@@ -315,7 +315,7 @@ export type PricingUpdateInput = {
   buyNowPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketUpdateManyWithoutPricingNestedInput
+  ticket?: Prisma.TicketUpdateOneWithoutPricingNestedInput
 }
 
 export type PricingUncheckedUpdateInput = {
@@ -325,7 +325,7 @@ export type PricingUncheckedUpdateInput = {
   buyNowPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currentBid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   minBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  tickets?: Prisma.TicketUncheckedUpdateManyWithoutPricingNestedInput
+  ticket?: Prisma.TicketUncheckedUpdateOneWithoutPricingNestedInput
 }
 
 export type PricingCreateManyInput = {
@@ -401,18 +401,18 @@ export type PricingSumOrderByAggregateInput = {
   minBidIncrement?: Prisma.SortOrder
 }
 
-export type PricingCreateNestedOneWithoutTicketsInput = {
-  create?: Prisma.XOR<Prisma.PricingCreateWithoutTicketsInput, Prisma.PricingUncheckedCreateWithoutTicketsInput>
-  connectOrCreate?: Prisma.PricingCreateOrConnectWithoutTicketsInput
+export type PricingCreateNestedOneWithoutTicketInput = {
+  create?: Prisma.XOR<Prisma.PricingCreateWithoutTicketInput, Prisma.PricingUncheckedCreateWithoutTicketInput>
+  connectOrCreate?: Prisma.PricingCreateOrConnectWithoutTicketInput
   connect?: Prisma.PricingWhereUniqueInput
 }
 
-export type PricingUpdateOneRequiredWithoutTicketsNestedInput = {
-  create?: Prisma.XOR<Prisma.PricingCreateWithoutTicketsInput, Prisma.PricingUncheckedCreateWithoutTicketsInput>
-  connectOrCreate?: Prisma.PricingCreateOrConnectWithoutTicketsInput
-  upsert?: Prisma.PricingUpsertWithoutTicketsInput
+export type PricingUpdateOneRequiredWithoutTicketNestedInput = {
+  create?: Prisma.XOR<Prisma.PricingCreateWithoutTicketInput, Prisma.PricingUncheckedCreateWithoutTicketInput>
+  connectOrCreate?: Prisma.PricingCreateOrConnectWithoutTicketInput
+  upsert?: Prisma.PricingUpsertWithoutTicketInput
   connect?: Prisma.PricingWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PricingUpdateToOneWithWhereWithoutTicketsInput, Prisma.PricingUpdateWithoutTicketsInput>, Prisma.PricingUncheckedUpdateWithoutTicketsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PricingUpdateToOneWithWhereWithoutTicketInput, Prisma.PricingUpdateWithoutTicketInput>, Prisma.PricingUncheckedUpdateWithoutTicketInput>
 }
 
 export type DecimalFieldUpdateOperationsInput = {
@@ -431,7 +431,7 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type PricingCreateWithoutTicketsInput = {
+export type PricingCreateWithoutTicketInput = {
   id?: string
   currency: string
   faceValue: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -440,7 +440,7 @@ export type PricingCreateWithoutTicketsInput = {
   minBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type PricingUncheckedCreateWithoutTicketsInput = {
+export type PricingUncheckedCreateWithoutTicketInput = {
   id?: string
   currency: string
   faceValue: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -449,23 +449,23 @@ export type PricingUncheckedCreateWithoutTicketsInput = {
   minBidIncrement: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type PricingCreateOrConnectWithoutTicketsInput = {
+export type PricingCreateOrConnectWithoutTicketInput = {
   where: Prisma.PricingWhereUniqueInput
-  create: Prisma.XOR<Prisma.PricingCreateWithoutTicketsInput, Prisma.PricingUncheckedCreateWithoutTicketsInput>
+  create: Prisma.XOR<Prisma.PricingCreateWithoutTicketInput, Prisma.PricingUncheckedCreateWithoutTicketInput>
 }
 
-export type PricingUpsertWithoutTicketsInput = {
-  update: Prisma.XOR<Prisma.PricingUpdateWithoutTicketsInput, Prisma.PricingUncheckedUpdateWithoutTicketsInput>
-  create: Prisma.XOR<Prisma.PricingCreateWithoutTicketsInput, Prisma.PricingUncheckedCreateWithoutTicketsInput>
+export type PricingUpsertWithoutTicketInput = {
+  update: Prisma.XOR<Prisma.PricingUpdateWithoutTicketInput, Prisma.PricingUncheckedUpdateWithoutTicketInput>
+  create: Prisma.XOR<Prisma.PricingCreateWithoutTicketInput, Prisma.PricingUncheckedCreateWithoutTicketInput>
   where?: Prisma.PricingWhereInput
 }
 
-export type PricingUpdateToOneWithWhereWithoutTicketsInput = {
+export type PricingUpdateToOneWithWhereWithoutTicketInput = {
   where?: Prisma.PricingWhereInput
-  data: Prisma.XOR<Prisma.PricingUpdateWithoutTicketsInput, Prisma.PricingUncheckedUpdateWithoutTicketsInput>
+  data: Prisma.XOR<Prisma.PricingUpdateWithoutTicketInput, Prisma.PricingUncheckedUpdateWithoutTicketInput>
 }
 
-export type PricingUpdateWithoutTicketsInput = {
+export type PricingUpdateWithoutTicketInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   faceValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -474,7 +474,7 @@ export type PricingUpdateWithoutTicketsInput = {
   minBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type PricingUncheckedUpdateWithoutTicketsInput = {
+export type PricingUncheckedUpdateWithoutTicketInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   faceValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -483,35 +483,6 @@ export type PricingUncheckedUpdateWithoutTicketsInput = {
   minBidIncrement?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-
-/**
- * Count Type PricingCountOutputType
- */
-
-export type PricingCountOutputType = {
-  tickets: number
-}
-
-export type PricingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tickets?: boolean | PricingCountOutputTypeCountTicketsArgs
-}
-
-/**
- * PricingCountOutputType without action
- */
-export type PricingCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PricingCountOutputType
-   */
-  select?: Prisma.PricingCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * PricingCountOutputType without action
- */
-export type PricingCountOutputTypeCountTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TicketWhereInput
-}
 
 
 export type PricingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -521,8 +492,7 @@ export type PricingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   buyNowPrice?: boolean
   currentBid?: boolean
   minBidIncrement?: boolean
-  tickets?: boolean | Prisma.Pricing$ticketsArgs<ExtArgs>
-  _count?: boolean | Prisma.PricingCountOutputTypeDefaultArgs<ExtArgs>
+  ticket?: boolean | Prisma.Pricing$ticketArgs<ExtArgs>
 }, ExtArgs["result"]["pricing"]>
 
 export type PricingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -554,8 +524,7 @@ export type PricingSelectScalar = {
 
 export type PricingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "currency" | "faceValue" | "buyNowPrice" | "currentBid" | "minBidIncrement", ExtArgs["result"]["pricing"]>
 export type PricingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  tickets?: boolean | Prisma.Pricing$ticketsArgs<ExtArgs>
-  _count?: boolean | Prisma.PricingCountOutputTypeDefaultArgs<ExtArgs>
+  ticket?: boolean | Prisma.Pricing$ticketArgs<ExtArgs>
 }
 export type PricingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 export type PricingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -563,7 +532,7 @@ export type PricingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $PricingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Pricing"
   objects: {
-    tickets: Prisma.$TicketPayload<ExtArgs>[]
+    ticket: Prisma.$TicketPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -966,7 +935,7 @@ readonly fields: PricingFieldRefs;
  */
 export interface Prisma__PricingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  tickets<T extends Prisma.Pricing$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pricing$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticket<T extends Prisma.Pricing$ticketArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pricing$ticketArgs<ExtArgs>>): Prisma.Prisma__TicketClient<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1395,9 +1364,9 @@ export type PricingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Pricing.tickets
+ * Pricing.ticket
  */
-export type Pricing$ticketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Pricing$ticketArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Ticket
    */
@@ -1411,11 +1380,6 @@ export type Pricing$ticketsArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.TicketInclude<ExtArgs> | null
   where?: Prisma.TicketWhereInput
-  orderBy?: Prisma.TicketOrderByWithRelationInput | Prisma.TicketOrderByWithRelationInput[]
-  cursor?: Prisma.TicketWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TicketScalarFieldEnum | Prisma.TicketScalarFieldEnum[]
 }
 
 /**

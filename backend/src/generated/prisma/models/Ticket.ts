@@ -43,8 +43,8 @@ export type TicketMinAggregateOutputType = {
   auctionEndsAt: Date | null
   bidCount: number | null
   venueId: string | null
-  pricingId: string | null
   seatsId: string | null
+  pricingId: string | null
 }
 
 export type TicketMaxAggregateOutputType = {
@@ -56,8 +56,8 @@ export type TicketMaxAggregateOutputType = {
   auctionEndsAt: Date | null
   bidCount: number | null
   venueId: string | null
-  pricingId: string | null
   seatsId: string | null
+  pricingId: string | null
 }
 
 export type TicketCountAggregateOutputType = {
@@ -69,8 +69,8 @@ export type TicketCountAggregateOutputType = {
   auctionEndsAt: number
   bidCount: number
   venueId: number
-  pricingId: number
   seatsId: number
+  pricingId: number
   _all: number
 }
 
@@ -92,8 +92,8 @@ export type TicketMinAggregateInputType = {
   auctionEndsAt?: true
   bidCount?: true
   venueId?: true
-  pricingId?: true
   seatsId?: true
+  pricingId?: true
 }
 
 export type TicketMaxAggregateInputType = {
@@ -105,8 +105,8 @@ export type TicketMaxAggregateInputType = {
   auctionEndsAt?: true
   bidCount?: true
   venueId?: true
-  pricingId?: true
   seatsId?: true
+  pricingId?: true
 }
 
 export type TicketCountAggregateInputType = {
@@ -118,8 +118,8 @@ export type TicketCountAggregateInputType = {
   auctionEndsAt?: true
   bidCount?: true
   venueId?: true
-  pricingId?: true
   seatsId?: true
+  pricingId?: true
   _all?: true
 }
 
@@ -218,8 +218,8 @@ export type TicketGroupByOutputType = {
   auctionEndsAt: Date
   bidCount: number
   venueId: string
-  pricingId: string
   seatsId: string
+  pricingId: string
   _count: TicketCountAggregateOutputType | null
   _avg: TicketAvgAggregateOutputType | null
   _sum: TicketSumAggregateOutputType | null
@@ -254,11 +254,11 @@ export type TicketWhereInput = {
   auctionEndsAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
   bidCount?: Prisma.IntFilter<"Ticket"> | number
   venueId?: Prisma.StringFilter<"Ticket"> | string
-  pricingId?: Prisma.StringFilter<"Ticket"> | string
   seatsId?: Prisma.StringFilter<"Ticket"> | string
+  pricingId?: Prisma.StringFilter<"Ticket"> | string
   venue?: Prisma.XOR<Prisma.VenueScalarRelationFilter, Prisma.VenueWhereInput>
-  pricing?: Prisma.XOR<Prisma.PricingScalarRelationFilter, Prisma.PricingWhereInput>
   seats?: Prisma.XOR<Prisma.SeatsScalarRelationFilter, Prisma.SeatsWhereInput>
+  pricing?: Prisma.XOR<Prisma.PricingScalarRelationFilter, Prisma.PricingWhereInput>
 }
 
 export type TicketOrderByWithRelationInput = {
@@ -270,15 +270,17 @@ export type TicketOrderByWithRelationInput = {
   auctionEndsAt?: Prisma.SortOrder
   bidCount?: Prisma.SortOrder
   venueId?: Prisma.SortOrder
-  pricingId?: Prisma.SortOrder
   seatsId?: Prisma.SortOrder
+  pricingId?: Prisma.SortOrder
   venue?: Prisma.VenueOrderByWithRelationInput
-  pricing?: Prisma.PricingOrderByWithRelationInput
   seats?: Prisma.SeatsOrderByWithRelationInput
+  pricing?: Prisma.PricingOrderByWithRelationInput
 }
 
 export type TicketWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  seatsId?: string
+  pricingId?: string
   AND?: Prisma.TicketWhereInput | Prisma.TicketWhereInput[]
   OR?: Prisma.TicketWhereInput[]
   NOT?: Prisma.TicketWhereInput | Prisma.TicketWhereInput[]
@@ -289,12 +291,10 @@ export type TicketWhereUniqueInput = Prisma.AtLeast<{
   auctionEndsAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
   bidCount?: Prisma.IntFilter<"Ticket"> | number
   venueId?: Prisma.StringFilter<"Ticket"> | string
-  pricingId?: Prisma.StringFilter<"Ticket"> | string
-  seatsId?: Prisma.StringFilter<"Ticket"> | string
   venue?: Prisma.XOR<Prisma.VenueScalarRelationFilter, Prisma.VenueWhereInput>
-  pricing?: Prisma.XOR<Prisma.PricingScalarRelationFilter, Prisma.PricingWhereInput>
   seats?: Prisma.XOR<Prisma.SeatsScalarRelationFilter, Prisma.SeatsWhereInput>
-}, "id">
+  pricing?: Prisma.XOR<Prisma.PricingScalarRelationFilter, Prisma.PricingWhereInput>
+}, "id" | "seatsId" | "pricingId">
 
 export type TicketOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -305,8 +305,8 @@ export type TicketOrderByWithAggregationInput = {
   auctionEndsAt?: Prisma.SortOrder
   bidCount?: Prisma.SortOrder
   venueId?: Prisma.SortOrder
-  pricingId?: Prisma.SortOrder
   seatsId?: Prisma.SortOrder
+  pricingId?: Prisma.SortOrder
   _count?: Prisma.TicketCountOrderByAggregateInput
   _avg?: Prisma.TicketAvgOrderByAggregateInput
   _max?: Prisma.TicketMaxOrderByAggregateInput
@@ -326,8 +326,8 @@ export type TicketScalarWhereWithAggregatesInput = {
   auctionEndsAt?: Prisma.DateTimeWithAggregatesFilter<"Ticket"> | Date | string
   bidCount?: Prisma.IntWithAggregatesFilter<"Ticket"> | number
   venueId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
-  pricingId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
   seatsId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
+  pricingId?: Prisma.StringWithAggregatesFilter<"Ticket"> | string
 }
 
 export type TicketCreateInput = {
@@ -339,8 +339,8 @@ export type TicketCreateInput = {
   auctionEndsAt: Date | string
   bidCount?: number
   venue: Prisma.VenueCreateNestedOneWithoutTicketsInput
-  pricing: Prisma.PricingCreateNestedOneWithoutTicketsInput
-  seats: Prisma.SeatsCreateNestedOneWithoutTicketsInput
+  seats: Prisma.SeatsCreateNestedOneWithoutTicketInput
+  pricing: Prisma.PricingCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateInput = {
@@ -352,8 +352,8 @@ export type TicketUncheckedCreateInput = {
   auctionEndsAt: Date | string
   bidCount?: number
   venueId: string
-  pricingId: string
   seatsId: string
+  pricingId: string
 }
 
 export type TicketUpdateInput = {
@@ -365,8 +365,8 @@ export type TicketUpdateInput = {
   auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bidCount?: Prisma.IntFieldUpdateOperationsInput | number
   venue?: Prisma.VenueUpdateOneRequiredWithoutTicketsNestedInput
-  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketsNestedInput
-  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketsNestedInput
+  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketNestedInput
+  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateInput = {
@@ -378,8 +378,8 @@ export type TicketUncheckedUpdateInput = {
   auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bidCount?: Prisma.IntFieldUpdateOperationsInput | number
   venueId?: Prisma.StringFieldUpdateOperationsInput | string
-  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
   seatsId?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type TicketCreateManyInput = {
@@ -391,8 +391,8 @@ export type TicketCreateManyInput = {
   auctionEndsAt: Date | string
   bidCount?: number
   venueId: string
-  pricingId: string
   seatsId: string
+  pricingId: string
 }
 
 export type TicketUpdateManyMutationInput = {
@@ -414,8 +414,8 @@ export type TicketUncheckedUpdateManyInput = {
   auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bidCount?: Prisma.IntFieldUpdateOperationsInput | number
   venueId?: Prisma.StringFieldUpdateOperationsInput | string
-  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
   seatsId?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type TicketCountOrderByAggregateInput = {
@@ -427,8 +427,8 @@ export type TicketCountOrderByAggregateInput = {
   auctionEndsAt?: Prisma.SortOrder
   bidCount?: Prisma.SortOrder
   venueId?: Prisma.SortOrder
-  pricingId?: Prisma.SortOrder
   seatsId?: Prisma.SortOrder
+  pricingId?: Prisma.SortOrder
 }
 
 export type TicketAvgOrderByAggregateInput = {
@@ -444,8 +444,8 @@ export type TicketMaxOrderByAggregateInput = {
   auctionEndsAt?: Prisma.SortOrder
   bidCount?: Prisma.SortOrder
   venueId?: Prisma.SortOrder
-  pricingId?: Prisma.SortOrder
   seatsId?: Prisma.SortOrder
+  pricingId?: Prisma.SortOrder
 }
 
 export type TicketMinOrderByAggregateInput = {
@@ -457,8 +457,8 @@ export type TicketMinOrderByAggregateInput = {
   auctionEndsAt?: Prisma.SortOrder
   bidCount?: Prisma.SortOrder
   venueId?: Prisma.SortOrder
-  pricingId?: Prisma.SortOrder
   seatsId?: Prisma.SortOrder
+  pricingId?: Prisma.SortOrder
 }
 
 export type TicketSumOrderByAggregateInput = {
@@ -473,6 +473,11 @@ export type TicketListRelationFilter = {
 
 export type TicketOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TicketNullableScalarRelationFilter = {
+  is?: Prisma.TicketWhereInput | null
+  isNot?: Prisma.TicketWhereInput | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -521,88 +526,68 @@ export type TicketUncheckedUpdateManyWithoutVenueNestedInput = {
   deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
 }
 
-export type TicketCreateNestedManyWithoutPricingInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput> | Prisma.TicketCreateWithoutPricingInput[] | Prisma.TicketUncheckedCreateWithoutPricingInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput | Prisma.TicketCreateOrConnectWithoutPricingInput[]
-  createMany?: Prisma.TicketCreateManyPricingInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketCreateNestedOneWithoutPricingInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUncheckedCreateNestedManyWithoutPricingInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput> | Prisma.TicketCreateWithoutPricingInput[] | Prisma.TicketUncheckedCreateWithoutPricingInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput | Prisma.TicketCreateOrConnectWithoutPricingInput[]
-  createMany?: Prisma.TicketCreateManyPricingInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketUncheckedCreateNestedOneWithoutPricingInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUpdateManyWithoutPricingNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput> | Prisma.TicketCreateWithoutPricingInput[] | Prisma.TicketUncheckedCreateWithoutPricingInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput | Prisma.TicketCreateOrConnectWithoutPricingInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutPricingInput | Prisma.TicketUpsertWithWhereUniqueWithoutPricingInput[]
-  createMany?: Prisma.TicketCreateManyPricingInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutPricingInput | Prisma.TicketUpdateWithWhereUniqueWithoutPricingInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutPricingInput | Prisma.TicketUpdateManyWithWhereWithoutPricingInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUpdateOneWithoutPricingNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput
+  upsert?: Prisma.TicketUpsertWithoutPricingInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutPricingInput, Prisma.TicketUpdateWithoutPricingInput>, Prisma.TicketUncheckedUpdateWithoutPricingInput>
 }
 
-export type TicketUncheckedUpdateManyWithoutPricingNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput> | Prisma.TicketCreateWithoutPricingInput[] | Prisma.TicketUncheckedCreateWithoutPricingInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput | Prisma.TicketCreateOrConnectWithoutPricingInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutPricingInput | Prisma.TicketUpsertWithWhereUniqueWithoutPricingInput[]
-  createMany?: Prisma.TicketCreateManyPricingInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutPricingInput | Prisma.TicketUpdateWithWhereUniqueWithoutPricingInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutPricingInput | Prisma.TicketUpdateManyWithWhereWithoutPricingInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUncheckedUpdateOneWithoutPricingNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutPricingInput
+  upsert?: Prisma.TicketUpsertWithoutPricingInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutPricingInput, Prisma.TicketUpdateWithoutPricingInput>, Prisma.TicketUncheckedUpdateWithoutPricingInput>
 }
 
-export type TicketCreateNestedManyWithoutSeatsInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput> | Prisma.TicketCreateWithoutSeatsInput[] | Prisma.TicketUncheckedCreateWithoutSeatsInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput | Prisma.TicketCreateOrConnectWithoutSeatsInput[]
-  createMany?: Prisma.TicketCreateManySeatsInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketCreateNestedOneWithoutSeatsInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUncheckedCreateNestedManyWithoutSeatsInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput> | Prisma.TicketCreateWithoutSeatsInput[] | Prisma.TicketUncheckedCreateWithoutSeatsInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput | Prisma.TicketCreateOrConnectWithoutSeatsInput[]
-  createMany?: Prisma.TicketCreateManySeatsInputEnvelope
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
+export type TicketUncheckedCreateNestedOneWithoutSeatsInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput
+  connect?: Prisma.TicketWhereUniqueInput
 }
 
-export type TicketUpdateManyWithoutSeatsNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput> | Prisma.TicketCreateWithoutSeatsInput[] | Prisma.TicketUncheckedCreateWithoutSeatsInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput | Prisma.TicketCreateOrConnectWithoutSeatsInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutSeatsInput | Prisma.TicketUpsertWithWhereUniqueWithoutSeatsInput[]
-  createMany?: Prisma.TicketCreateManySeatsInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutSeatsInput | Prisma.TicketUpdateWithWhereUniqueWithoutSeatsInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutSeatsInput | Prisma.TicketUpdateManyWithWhereWithoutSeatsInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUpdateOneWithoutSeatsNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput
+  upsert?: Prisma.TicketUpsertWithoutSeatsInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutSeatsInput, Prisma.TicketUpdateWithoutSeatsInput>, Prisma.TicketUncheckedUpdateWithoutSeatsInput>
 }
 
-export type TicketUncheckedUpdateManyWithoutSeatsNestedInput = {
-  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput> | Prisma.TicketCreateWithoutSeatsInput[] | Prisma.TicketUncheckedCreateWithoutSeatsInput[]
-  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput | Prisma.TicketCreateOrConnectWithoutSeatsInput[]
-  upsert?: Prisma.TicketUpsertWithWhereUniqueWithoutSeatsInput | Prisma.TicketUpsertWithWhereUniqueWithoutSeatsInput[]
-  createMany?: Prisma.TicketCreateManySeatsInputEnvelope
-  set?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  disconnect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  delete?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  connect?: Prisma.TicketWhereUniqueInput | Prisma.TicketWhereUniqueInput[]
-  update?: Prisma.TicketUpdateWithWhereUniqueWithoutSeatsInput | Prisma.TicketUpdateWithWhereUniqueWithoutSeatsInput[]
-  updateMany?: Prisma.TicketUpdateManyWithWhereWithoutSeatsInput | Prisma.TicketUpdateManyWithWhereWithoutSeatsInput[]
-  deleteMany?: Prisma.TicketScalarWhereInput | Prisma.TicketScalarWhereInput[]
+export type TicketUncheckedUpdateOneWithoutSeatsNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSeatsInput
+  upsert?: Prisma.TicketUpsertWithoutSeatsInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutSeatsInput, Prisma.TicketUpdateWithoutSeatsInput>, Prisma.TicketUncheckedUpdateWithoutSeatsInput>
 }
 
 export type TicketCreateWithoutVenueInput = {
@@ -613,8 +598,8 @@ export type TicketCreateWithoutVenueInput = {
   category: string
   auctionEndsAt: Date | string
   bidCount?: number
-  pricing: Prisma.PricingCreateNestedOneWithoutTicketsInput
-  seats: Prisma.SeatsCreateNestedOneWithoutTicketsInput
+  seats: Prisma.SeatsCreateNestedOneWithoutTicketInput
+  pricing: Prisma.PricingCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutVenueInput = {
@@ -625,8 +610,8 @@ export type TicketUncheckedCreateWithoutVenueInput = {
   category: string
   auctionEndsAt: Date | string
   bidCount?: number
-  pricingId: string
   seatsId: string
+  pricingId: string
 }
 
 export type TicketCreateOrConnectWithoutVenueInput = {
@@ -667,8 +652,8 @@ export type TicketScalarWhereInput = {
   auctionEndsAt?: Prisma.DateTimeFilter<"Ticket"> | Date | string
   bidCount?: Prisma.IntFilter<"Ticket"> | number
   venueId?: Prisma.StringFilter<"Ticket"> | string
-  pricingId?: Prisma.StringFilter<"Ticket"> | string
   seatsId?: Prisma.StringFilter<"Ticket"> | string
+  pricingId?: Prisma.StringFilter<"Ticket"> | string
 }
 
 export type TicketCreateWithoutPricingInput = {
@@ -680,7 +665,7 @@ export type TicketCreateWithoutPricingInput = {
   auctionEndsAt: Date | string
   bidCount?: number
   venue: Prisma.VenueCreateNestedOneWithoutTicketsInput
-  seats: Prisma.SeatsCreateNestedOneWithoutTicketsInput
+  seats: Prisma.SeatsCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutPricingInput = {
@@ -700,25 +685,39 @@ export type TicketCreateOrConnectWithoutPricingInput = {
   create: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
 }
 
-export type TicketCreateManyPricingInputEnvelope = {
-  data: Prisma.TicketCreateManyPricingInput | Prisma.TicketCreateManyPricingInput[]
-  skipDuplicates?: boolean
-}
-
-export type TicketUpsertWithWhereUniqueWithoutPricingInput = {
-  where: Prisma.TicketWhereUniqueInput
+export type TicketUpsertWithoutPricingInput = {
   update: Prisma.XOR<Prisma.TicketUpdateWithoutPricingInput, Prisma.TicketUncheckedUpdateWithoutPricingInput>
   create: Prisma.XOR<Prisma.TicketCreateWithoutPricingInput, Prisma.TicketUncheckedCreateWithoutPricingInput>
+  where?: Prisma.TicketWhereInput
 }
 
-export type TicketUpdateWithWhereUniqueWithoutPricingInput = {
-  where: Prisma.TicketWhereUniqueInput
+export type TicketUpdateToOneWithWhereWithoutPricingInput = {
+  where?: Prisma.TicketWhereInput
   data: Prisma.XOR<Prisma.TicketUpdateWithoutPricingInput, Prisma.TicketUncheckedUpdateWithoutPricingInput>
 }
 
-export type TicketUpdateManyWithWhereWithoutPricingInput = {
-  where: Prisma.TicketScalarWhereInput
-  data: Prisma.XOR<Prisma.TicketUpdateManyMutationInput, Prisma.TicketUncheckedUpdateManyWithoutPricingInput>
+export type TicketUpdateWithoutPricingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
+  venue?: Prisma.VenueUpdateOneRequiredWithoutTicketsNestedInput
+  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketNestedInput
+}
+
+export type TicketUncheckedUpdateWithoutPricingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
+  venueId?: Prisma.StringFieldUpdateOperationsInput | string
+  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type TicketCreateWithoutSeatsInput = {
@@ -730,7 +729,7 @@ export type TicketCreateWithoutSeatsInput = {
   auctionEndsAt: Date | string
   bidCount?: number
   venue: Prisma.VenueCreateNestedOneWithoutTicketsInput
-  pricing: Prisma.PricingCreateNestedOneWithoutTicketsInput
+  pricing: Prisma.PricingCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutSeatsInput = {
@@ -750,133 +749,15 @@ export type TicketCreateOrConnectWithoutSeatsInput = {
   create: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
 }
 
-export type TicketCreateManySeatsInputEnvelope = {
-  data: Prisma.TicketCreateManySeatsInput | Prisma.TicketCreateManySeatsInput[]
-  skipDuplicates?: boolean
-}
-
-export type TicketUpsertWithWhereUniqueWithoutSeatsInput = {
-  where: Prisma.TicketWhereUniqueInput
+export type TicketUpsertWithoutSeatsInput = {
   update: Prisma.XOR<Prisma.TicketUpdateWithoutSeatsInput, Prisma.TicketUncheckedUpdateWithoutSeatsInput>
   create: Prisma.XOR<Prisma.TicketCreateWithoutSeatsInput, Prisma.TicketUncheckedCreateWithoutSeatsInput>
+  where?: Prisma.TicketWhereInput
 }
 
-export type TicketUpdateWithWhereUniqueWithoutSeatsInput = {
-  where: Prisma.TicketWhereUniqueInput
+export type TicketUpdateToOneWithWhereWithoutSeatsInput = {
+  where?: Prisma.TicketWhereInput
   data: Prisma.XOR<Prisma.TicketUpdateWithoutSeatsInput, Prisma.TicketUncheckedUpdateWithoutSeatsInput>
-}
-
-export type TicketUpdateManyWithWhereWithoutSeatsInput = {
-  where: Prisma.TicketScalarWhereInput
-  data: Prisma.XOR<Prisma.TicketUpdateManyMutationInput, Prisma.TicketUncheckedUpdateManyWithoutSeatsInput>
-}
-
-export type TicketCreateManyVenueInput = {
-  id?: string
-  lotNumber: string
-  artist: string
-  eventTitle: string
-  category: string
-  auctionEndsAt: Date | string
-  bidCount?: number
-  pricingId: string
-  seatsId: string
-}
-
-export type TicketUpdateWithoutVenueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketsNestedInput
-  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketsNestedInput
-}
-
-export type TicketUncheckedUpdateWithoutVenueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
-  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type TicketUncheckedUpdateManyWithoutVenueInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
-  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type TicketCreateManyPricingInput = {
-  id?: string
-  lotNumber: string
-  artist: string
-  eventTitle: string
-  category: string
-  auctionEndsAt: Date | string
-  bidCount?: number
-  venueId: string
-  seatsId: string
-}
-
-export type TicketUpdateWithoutPricingInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  venue?: Prisma.VenueUpdateOneRequiredWithoutTicketsNestedInput
-  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketsNestedInput
-}
-
-export type TicketUncheckedUpdateWithoutPricingInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  venueId?: Prisma.StringFieldUpdateOperationsInput | string
-  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type TicketUncheckedUpdateManyWithoutPricingInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  artist?: Prisma.StringFieldUpdateOperationsInput | string
-  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
-  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  venueId?: Prisma.StringFieldUpdateOperationsInput | string
-  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type TicketCreateManySeatsInput = {
-  id?: string
-  lotNumber: string
-  artist: string
-  eventTitle: string
-  category: string
-  auctionEndsAt: Date | string
-  bidCount?: number
-  venueId: string
-  pricingId: string
 }
 
 export type TicketUpdateWithoutSeatsInput = {
@@ -888,7 +769,7 @@ export type TicketUpdateWithoutSeatsInput = {
   auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bidCount?: Prisma.IntFieldUpdateOperationsInput | number
   venue?: Prisma.VenueUpdateOneRequiredWithoutTicketsNestedInput
-  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketsNestedInput
+  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutSeatsInput = {
@@ -903,7 +784,19 @@ export type TicketUncheckedUpdateWithoutSeatsInput = {
   pricingId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type TicketUncheckedUpdateManyWithoutSeatsInput = {
+export type TicketCreateManyVenueInput = {
+  id?: string
+  lotNumber: string
+  artist: string
+  eventTitle: string
+  category: string
+  auctionEndsAt: Date | string
+  bidCount?: number
+  seatsId: string
+  pricingId: string
+}
+
+export type TicketUpdateWithoutVenueInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
   artist?: Prisma.StringFieldUpdateOperationsInput | string
@@ -911,7 +804,31 @@ export type TicketUncheckedUpdateManyWithoutSeatsInput = {
   category?: Prisma.StringFieldUpdateOperationsInput | string
   auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bidCount?: Prisma.IntFieldUpdateOperationsInput | number
-  venueId?: Prisma.StringFieldUpdateOperationsInput | string
+  seats?: Prisma.SeatsUpdateOneRequiredWithoutTicketNestedInput
+  pricing?: Prisma.PricingUpdateOneRequiredWithoutTicketNestedInput
+}
+
+export type TicketUncheckedUpdateWithoutVenueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
+  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
+  pricingId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type TicketUncheckedUpdateManyWithoutVenueInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  artist?: Prisma.StringFieldUpdateOperationsInput | string
+  eventTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  auctionEndsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bidCount?: Prisma.IntFieldUpdateOperationsInput | number
+  seatsId?: Prisma.StringFieldUpdateOperationsInput | string
   pricingId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -926,11 +843,11 @@ export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   auctionEndsAt?: boolean
   bidCount?: boolean
   venueId?: boolean
-  pricingId?: boolean
   seatsId?: boolean
+  pricingId?: boolean
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -942,11 +859,11 @@ export type TicketSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   auctionEndsAt?: boolean
   bidCount?: boolean
   venueId?: boolean
-  pricingId?: boolean
   seatsId?: boolean
+  pricingId?: boolean
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -958,11 +875,11 @@ export type TicketSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   auctionEndsAt?: boolean
   bidCount?: boolean
   venueId?: boolean
-  pricingId?: boolean
   seatsId?: boolean
+  pricingId?: boolean
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
 export type TicketSelectScalar = {
@@ -974,33 +891,33 @@ export type TicketSelectScalar = {
   auctionEndsAt?: boolean
   bidCount?: boolean
   venueId?: boolean
-  pricingId?: boolean
   seatsId?: boolean
+  pricingId?: boolean
 }
 
-export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lotNumber" | "artist" | "eventTitle" | "category" | "auctionEndsAt" | "bidCount" | "venueId" | "pricingId" | "seatsId", ExtArgs["result"]["ticket"]>
+export type TicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "lotNumber" | "artist" | "eventTitle" | "category" | "auctionEndsAt" | "bidCount" | "venueId" | "seatsId" | "pricingId", ExtArgs["result"]["ticket"]>
 export type TicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }
 export type TicketIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }
 export type TicketIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venue?: boolean | Prisma.VenueDefaultArgs<ExtArgs>
-  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
   seats?: boolean | Prisma.SeatsDefaultArgs<ExtArgs>
+  pricing?: boolean | Prisma.PricingDefaultArgs<ExtArgs>
 }
 
 export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Ticket"
   objects: {
     venue: Prisma.$VenuePayload<ExtArgs>
-    pricing: Prisma.$PricingPayload<ExtArgs>
     seats: Prisma.$SeatsPayload<ExtArgs>
+    pricing: Prisma.$PricingPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1011,8 +928,8 @@ export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     auctionEndsAt: Date
     bidCount: number
     venueId: string
-    pricingId: string
     seatsId: string
+    pricingId: string
   }, ExtArgs["result"]["ticket"]>
   composites: {}
 }
@@ -1408,8 +1325,8 @@ readonly fields: TicketFieldRefs;
 export interface Prisma__TicketClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   venue<T extends Prisma.VenueDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.VenueDefaultArgs<ExtArgs>>): Prisma.Prisma__VenueClient<runtime.Types.Result.GetResult<Prisma.$VenuePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  pricing<T extends Prisma.PricingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingDefaultArgs<ExtArgs>>): Prisma.Prisma__PricingClient<runtime.Types.Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   seats<T extends Prisma.SeatsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SeatsDefaultArgs<ExtArgs>>): Prisma.Prisma__SeatsClient<runtime.Types.Result.GetResult<Prisma.$SeatsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  pricing<T extends Prisma.PricingDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingDefaultArgs<ExtArgs>>): Prisma.Prisma__PricingClient<runtime.Types.Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1447,8 +1364,8 @@ export interface TicketFieldRefs {
   readonly auctionEndsAt: Prisma.FieldRef<"Ticket", 'DateTime'>
   readonly bidCount: Prisma.FieldRef<"Ticket", 'Int'>
   readonly venueId: Prisma.FieldRef<"Ticket", 'String'>
-  readonly pricingId: Prisma.FieldRef<"Ticket", 'String'>
   readonly seatsId: Prisma.FieldRef<"Ticket", 'String'>
+  readonly pricingId: Prisma.FieldRef<"Ticket", 'String'>
 }
     
 

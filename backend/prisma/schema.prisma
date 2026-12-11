@@ -27,11 +27,11 @@ model Ticket {
   auctionEndsAt DateTime
   bidCount      Int      @default(0)
   venue         Venue    @relation(fields: [venueId], references: [id])
-  pricing       Pricing  @relation(fields: [pricingId], references: [id])
   seats         Seats    @relation(fields: [seatsId], references: [id])
+  pricing       Pricing  @relation(fields: [pricingId], references: [id])
   venueId       String
-  pricingId     String
-  seatsId       String
+  seatsId       String   @unique
+  pricingId     String   @unique
 }
 
 model Venue {
@@ -49,12 +49,12 @@ model Pricing {
   buyNowPrice     Decimal?
   currentBid      Decimal
   minBidIncrement Decimal
-  tickets         Ticket[]
+  ticket          Ticket?
 }
 
 model Seats {
-  id      String   @id @default(uuid())
-  section String
-  quanity Int
-  tickets Ticket[]
+  id       String  @id @default(uuid())
+  section  String
+  quantity Int     @map("quanity")
+  ticket   Ticket?
 }

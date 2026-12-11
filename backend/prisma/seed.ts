@@ -25,7 +25,7 @@ interface SeedTicket {
     };
     seats: {
         section: string;
-        quanity: number;
+        quantity: number;
     };
     pricing: {
         currency: string;
@@ -52,7 +52,7 @@ const tickets: SeedTicket[] = [
         },
         seats: {
             section: "Floor Standing GA",
-            quanity: 2,
+            quantity: 2,
         },
         pricing: {
             currency: "USD",
@@ -77,7 +77,7 @@ const tickets: SeedTicket[] = [
         },
         seats: {
             section: "General Admission",
-            quanity: 1,
+            quantity: 1,
         },
         pricing: {
             currency: "EUR",
@@ -102,7 +102,7 @@ const tickets: SeedTicket[] = [
         },
         seats: {
             section: "Stalls",
-            quanity: 3,
+            quantity: 3,
         },
         pricing: {
             currency: "GBP",
@@ -127,7 +127,7 @@ const tickets: SeedTicket[] = [
         },
         seats: {
             section: "East Stand",
-            quanity: 2,
+            quantity: 2,
         },
         pricing: {
             currency: "EUR",
@@ -181,12 +181,12 @@ async function main() {
             where: { id: seatsId },
             update: {
                 section: item.seats.section,
-                quanity: item.seats.quanity,
+                quantity: item.seats.quantity,
             },
             create: {
                 id: seatsId,
                 section: item.seats.section,
-                quanity: item.seats.quanity,
+                quantity: item.seats.quantity,
             },
         });
 

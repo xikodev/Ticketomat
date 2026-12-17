@@ -1,6 +1,4 @@
 import { db } from "./db.ts";
-import type { Models } from "./contract.js";
-import type { Scalars } from "@prisma/orm-postgres/contract-types";
 
 const apiKey = process.env["TICKETMASTER_API_KEY"];
 if (apiKey === undefined) {
@@ -18,6 +16,7 @@ const maxPages = maxEvents / DEFAULT_SIZE;
 
 type TicketmasterEvent = {
     name: string;
+    id: string;
     dates: {
         start: {
             dateTime: string | undefined;
@@ -38,27 +37,31 @@ type TicketmasterResponse = {
     };
 };
 
-const dbPool: Promise<Scalars<Models.public_Event>>[] = [];
-function seedDb(event: TicketmasterEvent) {
-    if (event._embedded.venues[0] === undefined) {
-        return;
-    }
-    if (event.dates.start.dateTime === undefined) {
-        return;
-    }
+const fetchCallPool: Promise<void>[] = [];
+function seedDb(events: TicketmasterEvent[]) {
+    const eventsDb = events
+        .filter(
+            (e) =>
+                e._embedded.venues[0] !== undefined &&
+                e.dates.start.dateTime !== undefined,
+        )
+        .map((event) => ({
+            name: event.name,
+            startsAt: new Date(event.dates.start.dateTime!),
+            venue: event._embedded.venues[0]!.name,
+            provider: "Ticketmaster",
+            providerEventId: event.id,
+        }));
 
-    const dbEvent = {
-        name: event.name,
-        startsAt: new Date(event.dates.start.dateTime),
-        venue: event._embedded.venues[0]?.name,
-    };
-
-    dbPool.push(db.orm.public.Event.create(dbEvent));
+    return db.orm.public.Event.createAndCount(eventsDb, {
+        onConflict: "skip",
+        conflictOn: ["provider", "providerEventId"],
+    });
 }
 
 const res = await fetch(EXTERNAL_URL);
 const json: TicketmasterResponse = await res.json();
-json._embedded.events.forEach((e) => seedDb(e));
+seedDb(json._embedded.events);
 const totalPages = json.page.totalPages;
 
 async function callExternalWithPage(page: number) {
@@ -68,7 +71,7 @@ async function callExternalWithPage(page: number) {
         return;
     }
     const json: TicketmasterResponse = await res.json();
-    json._embedded.events.forEach((e) => seedDb(e));
+    await seedDb(json._embedded.events);
 }
 
 const firstTimer = new Promise((resolve) => setTimeout(resolve, 1500));
@@ -84,12 +87,12 @@ async function getNextEvent(
     );
     const nextPage = lastPage + 1;
     if (nextPage >= Math.min(totalPages, maxPages)) {
-        await Promise.all(dbPool);
+        await Promise.all(fetchCallPool);
         await db.close();
         return;
     }
 
-    callExternalWithPage(nextPage);
+    fetchCallPool.push(callExternalWithPage(nextPage));
     setTimeout(
         () => getNextEvent(nextPage, totalPages, rateLimitPerSec, maxPages),
         1100 / rateLimitPerSec,

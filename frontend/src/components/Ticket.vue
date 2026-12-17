@@ -18,7 +18,7 @@ type Seats = {
     quantity: number;
 };
 
-type Ticket = {
+export type Ticket = {
     id: string;
     lotNumber: string;
     artist: string;

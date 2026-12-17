@@ -1,5 +1,20 @@
 import { db } from "./db.ts";
 
+const testUser = await db.orm.public.User.upsert({
+    create: {
+        username: "TestUser",
+        email: "test@example.com",
+        emailVerified: true,
+    },
+    update: {
+        username: "TestUser",
+        emailVerified: true,
+    },
+    conflictOn: {
+        email: "test@example.com",
+    },
+});
+
 const apiKey = process.env["TICKETMASTER_API_KEY"];
 if (apiKey === undefined) {
     throw new Error(
@@ -38,30 +53,54 @@ type TicketmasterResponse = {
 };
 
 const fetchCallPool: Promise<void>[] = [];
-function seedDb(events: TicketmasterEvent[]) {
+
+async function seedDb(events: TicketmasterEvent[]) {
     const eventsDb = events
         .filter(
             (e) =>
                 e._embedded.venues[0] !== undefined &&
                 e.dates.start.dateTime !== undefined,
         )
-        .map((event) => ({
-            name: event.name,
-            startsAt: new Date(event.dates.start.dateTime!),
-            venue: event._embedded.venues[0]!.name,
-            provider: "Ticketmaster",
-            providerEventId: event.id,
-        }));
+        .map((event) => {
+            return {
+                name: event.name,
+                startsAt: new Date(event.dates.start.dateTime!),
+                venue: event._embedded.venues[0]!.name,
+                provider: "Ticketmaster",
+                providerEventId: event.id,
+            };
+        });
 
-    return db.orm.public.Event.createAndCount(eventsDb, {
+    const eventsCreated = await db.orm.public.Event.createAll(eventsDb, {
         onConflict: "skip",
         conflictOn: ["provider", "providerEventId"],
     });
+    for (const e of eventsCreated) {
+        const randomTimeDelta = Math.floor(
+            (new Date(e.startsAt).valueOf() - new Date().valueOf()) *
+                Math.random(),
+        );
+        const auctionStartTime = new Date(
+            new Date().valueOf() + randomTimeDelta,
+        );
+        const ONE_WEEK_MS = 1000 * 60 * 60 * 24 * 7;
+        const auctionEndTime = new Date(
+            auctionStartTime.valueOf() + ONE_WEEK_MS,
+        );
+
+        await db.orm.public.Auction.create({
+            sellerId: testUser.id,
+            eventId: e.id,
+            startsAt: auctionStartTime,
+            endsAt: auctionEndTime,
+            startingPrice: "10",
+        });
+    }
 }
 
 const res = await fetch(EXTERNAL_URL);
 const json: TicketmasterResponse = await res.json();
-seedDb(json._embedded.events);
+await seedDb(json._embedded.events);
 const totalPages = json.page.totalPages;
 
 async function callExternalWithPage(page: number) {

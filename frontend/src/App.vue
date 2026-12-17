@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import HelloWorld from "./components/HelloWorld.vue";
+import GoogleSignIn from "./components/GoogleSignIn.vue";
 </script>
 
 <template>
-    <HelloWorld />
+    <GoogleSignIn />
 </template>

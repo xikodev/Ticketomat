@@ -5,6 +5,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
     plugins: [vue()],
     server: {
+        allowedHosts: ["ticketomat.onrender.com"],
         proxy: {
             "/api": {
                 target: "http://localhost:3000",

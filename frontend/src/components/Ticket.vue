@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref } from "vue";
+import { format } from "date-fns";
+
 type Venue = {
     name: string;
     city: string;
@@ -39,7 +42,13 @@ const nextBid =
 const betterOfferPercentage = Math.round(
     (1 - nextBid / props.ticket.pricing.faceValue) * 100,
 );
+const timeLeft = ref(
+    Number(new Date(props.ticket.auctionEndsAt)) - Number(new Date()),
+);
 const betterOfferString = betterOfferPercentage + "% Bellow Face";
+setInterval(() => {
+    timeLeft.value = timeLeft.value - Number(new Date(1000));
+}, 1000);
 </script>
 <template>
     <div class="w-full h-60 bg-white border-custom flex">
@@ -86,7 +95,7 @@ const betterOfferString = betterOfferPercentage + "% Bellow Face";
             <div
                 class="w-full p-2 border-2 border-black rounded-xl bg-primary text-sm text-white"
             >
-                ⏱ 00:42:19
+                ⏱ {{ format(timeLeft, "dd:HH:mm:ss") }}
             </div>
             <div class="mt-5 font-semibold text-sm">
                 Current bid

@@ -32,6 +32,7 @@ export type Ticket = {
     venue: Venue;
     pricing: Pricing;
     seats: Seats;
+    startsAt: Date;
 };
 
 const props = defineProps<{
@@ -81,7 +82,9 @@ setInterval(() => {
                 <span className="font-bold"
                     >{{ ticket.venue.name }} · {{ ticket.venue.city }}</span
                 >
-                <span className="font-bold">Fri, Dec 04 | 21:30</span>
+                <span className="font-bold">{{
+                    format(ticket.startsAt, "E, MMM dd | HH:mm")
+                }}</span>
                 <span className="font-bold"
                     >{{ ticket.seats.section }} ·
                     {{ ticket.seats.quantity }}

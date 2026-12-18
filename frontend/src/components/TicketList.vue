@@ -40,6 +40,7 @@ onMounted(async () => {
         artist: "Test Artist",
         eventTitle: t.event.name,
         category: t.event.provider ?? "Internal",
+        startsAt: new Date(t.event.startsAt),
         auctionEndsAt: t.endsAt,
         bidCount: 0,
         venue: {

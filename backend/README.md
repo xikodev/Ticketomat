@@ -52,12 +52,12 @@ backend/
         index.ts
 ```
 
-All five models belong in one contract while the schema is small. Import the
+The domain models and Session model belong in one contract while the schema is small. Import the
 existing `db` from `src/prisma/db.ts` in backend services; the frontend must never
 connect directly to PostgreSQL. When authentication is implemented, put its HTTP
 endpoint in `src/routes/auth.ts` and Google verification/account lookup logic in
-`src/services/auth.ts`. Those auth files are a proposed next step, not implemented
-by the schema change.
+`src/services/auth.ts`. Authentication is now implemented in `src/routes/auth.ts` and
+`src/services/auth.service.ts`; see Google sign-in setup below.
 
 - `User`: application identity, unique email and optional unique username.
 - `Account`: external identity, with unique `(provider, providerAccountId)` and a
@@ -105,9 +105,8 @@ current unique constraints are case-sensitive. An email collision with a differe
 identity must lead to explicit account linking, not automatic login as that user.
 
 No password or Google access/refresh token columns are needed for sign-in alone.
-Application sessions are a separate choice: signed-cookie/JWT sessions can avoid
-a session table; revocable opaque sessions need a `Session` model storing a token
-hash, user reference, and expiry. Choose this when implementing auth. This is a
+Application sessions use the `Session` model storing a token hash, user reference,
+and expiry. Sessions are revocable and are separate from Google ID tokens. This is a
 custom identity schema, not a claim of compatibility with an off-the-shelf Auth.js
 or other adapter, which may require its own fields and ID types.
 
@@ -180,3 +179,107 @@ that reference. If you deliberately plan another change before applying the firs
 pass `--from <previous-migration-directory-name>` to `migration:plan`.
 
 See Prisma's [migration workflow](https://www.prisma.io/docs/orm/migrations/how-migrations-work).
+
+## Google sign-in setup
+
+Google sign-in is implemented with the GIS popup button, server-side verification
+using `google-auth-library`, and revocable database sessions. No Google client
+secret or callback/redirect URI is used by this flow. Session cookies are HttpOnly,
+host-only, expire after seven days and are Secure in production. Token verification
+uses a nonce bound to the browser. Account creation is transactional, returning
+users are identified by Google `sub`, and email collisions require explicit linking.
+
+### Google Cloud Console
+
+On the **Ticketomat** Web application OAuth client, add these **Authorized
+JavaScript origins** and save:
+
+```text
+http://localhost:5173
+https://ticketomat.onrender.com
+```
+
+Leave Authorized redirect URIs empty for this implementation. Other applications'
+callback URLs belong on their own clients. If the consent screen is in Testing,
+add the accounts that will test the app to Test users. Both backend
+`GOOGLE_CLIENT_ID` and frontend `VITE_GOOGLE_CLIENT_ID` must contain the same client
+ID. No client secret belongs in the frontend.
+
+### Run locally
+
+The ignored environment files have been prepared for local development. The
+frontend uses `VITE_API_URL=/api`; Vite proxies `/api/*` to `localhost:3000/*`.
+The backend accepts `http://localhost:5173`, with non-Secure SameSite=Lax cookies
+for HTTP localhost. Open the frontend on that exact origin, not `127.0.0.1` or a
+different Vite port. Do not mix localhost with the deployed backend for this setup.
+
+Apply the new, additive session migration from `backend/`:
+
+```bash
+npm run db:migrate -- --to 20261216T2313_add_auth_sessions
+npm run migration:status
+npm run dev
+```
+
+In another terminal, from `frontend/`, run `npm run dev`. Open
+`http://localhost:5173`, sign in, refresh to confirm persistence, then sign out.
+The session migration has been generated and reviewed; it is not applied
+by the application on startup.
+
+### Deploy to Render
+
+Local `.env` files are ignored by Git. Set these in Render's Environment settings:
+
+| Service | Variable | Value |
+| --- | --- | --- |
+| Backend | `DATABASE_URL` | Render internal database URL |
+| Backend | `GOOGLE_CLIENT_ID` | Your Ticketomat OAuth client ID |
+| Backend | `ALLOWED_ORIGINS` | `https://ticketomat.onrender.com` |
+| Backend | `NODE_ENV` | `production` |
+| Backend | `COOKIE_SECURE` | `true` |
+| Backend | `COOKIE_SAME_SITE` | `lax` |
+| Frontend | `VITE_GOOGLE_CLIENT_ID` | The same OAuth client ID |
+| Frontend | `VITE_API_URL` | `/api` |
+
+Use a same-origin API proxy so sign-in does not depend on third-party cookies
+between the two separate `onrender.com` sites. On the frontend static site's
+**Redirects/Rewrites**, add this rule **before** any SPA fallback:
+
+| Source | Destination | Action |
+| --- | --- | --- |
+| `/api/*` | `https://ticketomat-1.onrender.com/*` | Rewrite |
+
+Preserve `Cookie`, `Set-Cookie`, `Origin`, request method/body and the CSRF header
+through the proxy; auth responses must not be cached. Render supports external
+rewrite targets: [rewrite documentation](https://render.com/docs/redirects-rewrites).
+Verify the deployed browser sends `/api/auth/*`, receives cookies, and stays
+signed in after a refresh. The `__Host-` cookies deliberately omit `Domain`, so
+cookies belong to the browser-visible host. If deploying the frontend through
+Docker/Nginx instead of a Render static site, configure the equivalent proxy there.
+
+Direct cross-site calls are also possible with frontend `VITE_API_URL` set to the
+backend URL and backend `COOKIE_SAME_SITE=none`, `COOKIE_SECURE=true`, but browsers
+that block third-party cookies can prevent that setup from working. Prefer the
+same-origin proxy above or same-site custom domains.
+
+Run the session migration before deploying backend code that needs it. Render's
+runtime Docker image omits development dependencies and the migration CLI, so use
+your configured local environment or a build/pre-deploy environment with the CLI.
+Rebuild the frontend after changing `VITE_*` settings; those values are embedded
+at build time. For GIS popups, do not set a restrictive
+`Cross-Origin-Opener-Policy: same-origin` header; if setting COOP, use
+`same-origin-allow-popups`.
+
+### Verification and maintenance
+
+`npm test` runs HTTP auth tests with mocked Google/database services. `npm run
+build` typechecks the backend; the frontend has its own `npm run build`. Tests
+cover login/logout, session restoration/expiry, nonce validation, CSRF, CORS,
+invalid tokens, conflict responses, cookie flags and input limits. They do not
+replace a real Google browser sign-in after the Console settings and database
+migration are applied.
+
+Expired sessions cannot authenticate. Expired sessions are removed when accessed;
+periodically delete expired rows in a maintenance job to keep storage bounded.
+Account linking, user onboarding, and authenticated bidding are separate follow-up
+features; Google sign-in does not implement these automatically.

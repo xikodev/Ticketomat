@@ -88,12 +88,16 @@ async function seedDb(events: TicketmasterEvent[]) {
             auctionStartTime.valueOf() + ONE_WEEK_MS,
         );
 
+        const startingPrice = Math.ceil(100 * Math.random());
+        const minBidIcrement = Math.ceil(0.05 * startingPrice);
+
         await db.orm.public.Auction.create({
             sellerId: testUser.id,
             eventId: e.id,
             startsAt: auctionStartTime,
             endsAt: auctionEndTime,
-            startingPrice: String(Math.floor(100 * Math.random())),
+            startingPrice: String(startingPrice),
+            minBidIncrement: String(minBidIcrement),
         });
     }
 }

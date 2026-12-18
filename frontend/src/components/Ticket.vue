@@ -99,7 +99,7 @@ const betterOfferString = betterOfferPercentage + "% Bellow Face";
                         : ""
                 }}
             </div>
-            <div class="text-5xl">${{ nextBid }}</div>
+            <div class="text-5xl">${{ ticket.pricing.currentBid }}</div>
             <div class="text-sm font-thin">
                 Buy ${{ ticket.pricing.buyNowPrice }} · Face ${{
                     ticket.pricing.faceValue

@@ -10,6 +10,7 @@ type TicketData = {
     section: string | null;
     sellerId: number;
     startingPrice: string;
+    minBidIncrement: string;
     startsAt: Date;
     event: {
         id: number;
@@ -28,6 +29,11 @@ onMounted(async () => {
     const res = await fetch(BACKEND_URL + "/api/v1/ticket");
     const data: TicketData[] = await res.json();
 
+    console.log(
+        Number(data[0].startingPrice) + Number(data[0].minBidIncrement),
+    );
+    console.log(Number(data[0].startingPrice));
+    console.log(Number(data[0].minBidIncrement));
     tickets.value = data.map((t) => ({
         id: t.id.toString(),
         lotNumber: t.eventId.toString(),
@@ -46,7 +52,7 @@ onMounted(async () => {
             faceValue: 10,
             buyNowPrice: 20,
             currentBid: Number(t.startingPrice),
-            minBidIncrement: 2,
+            minBidIncrement: Number(t.minBidIncrement),
         },
         seats: {
             section: "A-1",

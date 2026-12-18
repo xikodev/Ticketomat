@@ -26,7 +26,12 @@ app.use(
 );
 
 app.get("/api/v1/ticket", async (req: Request, res: Response) => {
-    res.json(await db.orm.public.Auction.limit(15).include("event").all());
+    res.json(
+        await db.orm.public.Auction.orderBy((a) => a.endsAt.asc())
+            .limit(15)
+            .include("event")
+            .all(),
+    );
 });
 
 app.listen(3000, () => {

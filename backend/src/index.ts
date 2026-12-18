@@ -1,6 +1,7 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, { type Express } from "express";
 import cors from "cors";
-import { db } from "./prisma/db.ts";
+import { app as nodeApp } from "./app.ts";
+import { auctionRouter } from "./routes/auction.ts";
 
 const app: Express = express();
 const frontendUrl = process.env["FRONTEND_URL"];
@@ -9,15 +10,8 @@ app.use(
         origin: frontendUrl,
     }),
 );
-
-app.get("/api/v1/ticket", async (req: Request, res: Response) => {
-    res.json(
-        await db.orm.public.Auction.orderBy((a) => a.endsAt.asc())
-            .limit(15)
-            .include("event")
-            .all(),
-    );
-});
+app.use(nodeApp);
+app.use(auctionRouter);
 
 app.listen(3000, () => {
     console.log("Express server listening at 3000");

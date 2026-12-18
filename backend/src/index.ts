@@ -14,9 +14,16 @@
 // });
 
 import express, { type Express, type Request, type Response } from "express";
+import cors from "cors";
 import { db } from "./prisma/db.ts";
 
 const app: Express = express();
+const frontendUrl = process.env["FRONTEND_URL"];
+app.use(
+    cors({
+        origin: frontendUrl,
+    }),
+);
 
 app.get("/api/v1/ticket", async (req: Request, res: Response) => {
     res.json(await db.orm.public.Auction.limit(15).include("event").all());

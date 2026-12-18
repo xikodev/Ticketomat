@@ -19,7 +19,6 @@ import { db } from "./prisma/db.ts";
 const app: Express = express();
 
 app.get("/api/v1/ticket", async (req: Request, res: Response) => {
-    const a = await db.orm.public.Auction.limit(15).include("event").all();
     res.json(await db.orm.public.Auction.limit(15).include("event").all());
 });
 

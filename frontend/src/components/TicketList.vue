@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Ticket } from "./Ticket.vue";
+import TicketCard, { type Ticket } from "./Ticket.vue";
+import { onMounted, ref } from "vue";
 type TicketData = {
     id: number;
-    endsAt: Date;
+    endsAt: string;
     eventId: number;
     seatNumber: string | null;
     seatRow: string | null;
@@ -21,37 +22,41 @@ type TicketData = {
     };
 };
 
-const BACKEND_URL = "http://localhost:3000";
-const res = await fetch(BACKEND_URL + "/api/v1/tickets");
-const data: TicketData[] = await res.json();
-const tickets: Ticket[] = data.map((t) => ({
-    id: t.id.toString(),
-    lotNumber: t.eventId.toString(),
-    artist: "Test Artist",
-    eventTitle: t.event.name,
-    category: t.event.provider ?? "Internal",
-    auctionEndsAt: t.endsAt.toISOString(),
-    bidCount: 0,
-    venue: {
-        country: "UK",
-        city: "London",
-        name: t.event.venue,
-    },
-    pricing: {
-        currency: "Pound",
-        faceValue: 10,
-        buyNowPrice: 20,
-        currentBid: Number(t.startingPrice),
-        minBidIncrement: 2,
-    },
-    seats: {
-        section: "A-1",
-        quantity: 2,
-    },
-}));
+const tickets = ref<Ticket[]>([]);
+onMounted(async () => {
+    const BACKEND_URL = "http://localhost:3000";
+    const res = await fetch(BACKEND_URL + "/api/v1/ticket");
+    const data: TicketData[] = await res.json();
+
+    tickets.value = data.map((t) => ({
+        id: t.id.toString(),
+        lotNumber: t.eventId.toString(),
+        artist: "Test Artist",
+        eventTitle: t.event.name,
+        category: t.event.provider ?? "Internal",
+        auctionEndsAt: t.endsAt,
+        bidCount: 0,
+        venue: {
+            country: "UK",
+            city: "London",
+            name: t.event.venue,
+        },
+        pricing: {
+            currency: "Pound",
+            faceValue: 10,
+            buyNowPrice: 20,
+            currentBid: Number(t.startingPrice),
+            minBidIncrement: 2,
+        },
+        seats: {
+            section: "A-1",
+            quantity: 2,
+        },
+    }));
+});
 </script>
 <template>
     <div v-for="ticket in tickets" key="ticket.id" class="flex flex-col gap-2">
-        <Ticket :ticket="ticket" />
+        <TicketCard :ticket="ticket" />
     </div>
 </template>

@@ -93,7 +93,7 @@ async function seedDb(events: TicketmasterEvent[]) {
             eventId: e.id,
             startsAt: auctionStartTime,
             endsAt: auctionEndTime,
-            startingPrice: "10",
+            startingPrice: String(Math.floor(100 * Math.random())),
         });
     }
 }

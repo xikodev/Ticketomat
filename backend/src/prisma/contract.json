@@ -127,6 +127,17 @@
                   "kind": "scalar"
                 }
               },
+              "minBidIncrement": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 12,
+                    "scale": 2
+                  }
+                }
+              },
               "seatNumber": {
                 "nullable": true,
                 "type": {
@@ -236,6 +247,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "minBidIncrement": {
+                  "column": "minBidIncrement"
                 },
                 "seatNumber": {
                   "column": "seatNumber"
@@ -823,6 +837,15 @@
                   },
                   "nullable": false
                 },
+                "minBidIncrement": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 12,
+                    "scale": 2
+                  }
+                },
                 "seatNumber": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1324,7 +1347,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "f85837edb76cb01a3bd16104d6fc52f9646f133dc66f0fe78d2dcad7413822d1"
+    "storageHash": "0124161c945a989a39d042af57acc28f1f0457fa100e6010a00246f1f1c2b664"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

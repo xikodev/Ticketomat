@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'f85837edb76cb01a3bd16104d6fc52f9646f133dc66f0fe78d2dcad7413822d1'>;
+  StorageHashBase<'0124161c945a989a39d042af57acc28f1f0457fa100e6010a00246f1f1c2b664'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -315,6 +315,7 @@ export namespace Models {
     endsAt: FieldOutputTypes['public']['Auction']['endsAt'];
     eventId: FieldOutputTypes['public']['Auction']['eventId'];
     id: FieldOutputTypes['public']['Auction']['id'];
+    minBidIncrement: FieldOutputTypes['public']['Auction']['minBidIncrement'];
     seatNumber: FieldOutputTypes['public']['Auction']['seatNumber'];
     seatRow: FieldOutputTypes['public']['Auction']['seatRow'];
     section: FieldOutputTypes['public']['Auction']['section'];
@@ -481,6 +482,13 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'autoincrement()';
                   };
+                  readonly many: false;
+                };
+                readonly minBidIncrement: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
                   readonly many: false;
                 };
                 readonly seatNumber: {
@@ -940,6 +948,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly minBidIncrement: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 12; readonly scale: 2 };
+                };
+              };
               readonly seatNumber: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1011,6 +1027,7 @@ type ContractBase = Omit<
                 readonly endsAt: { readonly column: 'endsAt' };
                 readonly eventId: { readonly column: 'eventId' };
                 readonly id: { readonly column: 'id' };
+                readonly minBidIncrement: { readonly column: 'minBidIncrement' };
                 readonly seatNumber: { readonly column: 'seatNumber' };
                 readonly seatRow: { readonly column: 'seatRow' };
                 readonly section: { readonly column: 'section' };

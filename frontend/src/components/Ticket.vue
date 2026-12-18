@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { ref } from "vue";
+import { format } from "date-fns";
+
 type Venue = {
     name: string;
     city: string;
@@ -18,7 +21,7 @@ type Seats = {
     quantity: number;
 };
 
-type Ticket = {
+export type Ticket = {
     id: string;
     lotNumber: string;
     artist: string;
@@ -29,6 +32,7 @@ type Ticket = {
     venue: Venue;
     pricing: Pricing;
     seats: Seats;
+    startsAt: Date;
 };
 
 const props = defineProps<{
@@ -39,7 +43,13 @@ const nextBid =
 const betterOfferPercentage = Math.round(
     (1 - nextBid / props.ticket.pricing.faceValue) * 100,
 );
+const timeLeft = ref(
+    Number(new Date(props.ticket.auctionEndsAt)) - Number(new Date()),
+);
 const betterOfferString = betterOfferPercentage + "% Bellow Face";
+setInterval(() => {
+    timeLeft.value = timeLeft.value - Number(new Date(1000));
+}, 1000);
 </script>
 <template>
     <div class="w-full h-60 bg-white border-custom flex">
@@ -72,7 +82,9 @@ const betterOfferString = betterOfferPercentage + "% Bellow Face";
                 <span className="font-bold"
                     >{{ ticket.venue.name }} · {{ ticket.venue.city }}</span
                 >
-                <span className="font-bold">Fri, Dec 04 | 21:30</span>
+                <span className="font-bold">{{
+                    format(ticket.startsAt, "E, MMM dd | HH:mm")
+                }}</span>
                 <span className="font-bold"
                     >{{ ticket.seats.section }} ·
                     {{ ticket.seats.quantity }}
@@ -86,7 +98,7 @@ const betterOfferString = betterOfferPercentage + "% Bellow Face";
             <div
                 class="w-full p-2 border-2 border-black rounded-xl bg-primary text-sm text-white"
             >
-                ⏱ 00:42:19
+                ⏱ {{ format(timeLeft, "dd:HH:mm:ss") }}
             </div>
             <div class="mt-5 font-semibold text-sm">
                 Current bid
@@ -99,7 +111,7 @@ const betterOfferString = betterOfferPercentage + "% Bellow Face";
                         : ""
                 }}
             </div>
-            <div class="text-5xl">${{ nextBid }}</div>
+            <div class="text-5xl">${{ ticket.pricing.currentBid }}</div>
             <div class="text-sm font-thin">
                 Buy ${{ ticket.pricing.buyNowPrice }} · Face ${{
                     ticket.pricing.faceValue

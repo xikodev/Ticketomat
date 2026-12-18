@@ -68,6 +68,7 @@ model Auction {
   seatRow       String?
   seatNumber    String?
   startingPrice Decimal(precision: 12, scale: 2)
+  minBidIncrement Decimal(precision: 12, scale: 2)
   startsAt      DateTime
   endsAt        DateTime
   seller        User      @relation(fields: [sellerId], references: [id], onDelete: Restrict, onUpdate: Cascade)

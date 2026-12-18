@@ -5,8 +5,8 @@ services:
         ports:
             - "3000:3000"
         environment:
-            - PORT="3000"
-            - DATABASE_URL="postgresql://ticketomatuser:4digitrsa@localhost:5432/ticketomatdb"
+            - PORT=3000
+            - DATABASE_URL=postgresql://ticketomatuser:4digitrsa@db:5432/ticketomatdb
     frontend:
         build:
             context: ./frontend

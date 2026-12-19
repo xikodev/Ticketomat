@@ -10,8 +10,8 @@ app.use(
         origin: frontendUrl,
     }),
 );
-app.use(nodeApp);
 app.use(auctionRouter);
+app.use(nodeApp);
 
 app.listen(3000, () => {
     console.log("Express server listening at 3000");

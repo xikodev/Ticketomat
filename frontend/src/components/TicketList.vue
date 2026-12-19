@@ -25,8 +25,8 @@ type TicketData = {
 
 const tickets = ref<Ticket[]>([]);
 onMounted(async () => {
-    const BACKEND_URL = import.meta.env.VITE_API_URL;
-    const res = await fetch(BACKEND_URL + "/tickets");
+    const apiUrl = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+    const res = await fetch(`${apiUrl}/tickets`);
     const data: TicketData[] = await res.json();
 
     console.log(

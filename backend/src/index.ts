@@ -8,6 +8,7 @@ const frontendUrl = process.env["FRONTEND_URL"];
 app.use(
     cors({
         origin: frontendUrl,
+        credentials: true,
     }),
 );
 app.use(auctionRouter);
